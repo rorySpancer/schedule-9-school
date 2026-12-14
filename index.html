@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Школа №9 · Расписание и новости</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">9</div>
+        <div>
+          <div class="title" id="schoolTitle">Школа №9</div>
+          <div class="subtitle" id="updatedAt">Обновлено сегодня, 19:40</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="menu-wrap">
+          <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-haspopup="true">
+            <span id="menuLabel">Уроки</span>
+            <span class="menu-icon" id="menuIcon"></span>
+          </button>
+          <div class="menu-dropdown" id="menuDropdown" hidden>
+            <button class="menu-item active" data-section="schedule" type="button">Расписание уроков</button>
+            <button class="menu-item" data-section="news" type="button">Новости</button>
+            <button class="menu-item" data-section="bells" type="button">Расписание звонков</button>
+          </div>
+        </div>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Переключить тему"></button>
+        <a class="channel-link" id="channelLink" href="https://t.me" target="_blank" rel="noopener noreferrer">Канал</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="workspace">
+      <section id="scheduleSection">
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Расписание уроков</h1>
+            <p class="section-note" id="noteText"></p>
+          </div>
+          <div class="tabs">
+            <button class="tab active" data-day="today" type="button">Сегодня</button>
+            <button class="tab" data-day="tomorrow" type="button">Завтра</button>
+          </div>
+        </div>
+
+        <div class="classes" id="classBar"></div>
+        <div class="grid-list" id="lessonList"></div>
+        <div class="day-note" id="dayNote" hidden></div>
+      </section>
+
+      <section id="newsSection" hidden>
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Новости школы</h1>
+            <p class="section-note">Шаблон ленты — позже сюда можно подтянуть посты прямо из канала.</p>
+          </div>
+        </div>
+
+        <div class="news-feed" id="newsList"></div>
+      </section>
+
+      <section id="bellsSection" hidden>
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Расписание звонков</h1>
+            <p class="section-note">До 8 уроков в день, продолжительность урока — 40 минут.</p>
+          </div>
+        </div>
+
+        <div class="grid-list" id="bellsList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">Школа №9 · Нижневартовск</div>
+        <div class="footer-copy">Неофициальный сайт расписания и новостей для учеников.</div>
+      </div>
+
+      <div class="footer-links">
+        <button class="footer-link" data-footer-section="schedule" type="button">Уроки</button>
+        <button class="footer-link" data-footer-section="news" type="button">Новости</button>
+        <button class="footer-link" data-footer-section="bells" type="button">Звонки</button>
+        <a class="footer-link" id="footerChannelLink" href="https://t.me" target="_blank" rel="noopener noreferrer">ТГ-канал</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
